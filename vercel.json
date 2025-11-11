@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "api/**/*.js", "use": "@vercel/node" },
+    { "src": "public/**", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/proxy", "dest": "/api/proxy" },
+    { "src": "/proxy/(.*)", "dest": "/api/proxy" },
+    { "src": "/health", "dest": "/api/health" },
+    { "src": "/(.*)", "dest": "/public/$1" }
+  ]
+}
